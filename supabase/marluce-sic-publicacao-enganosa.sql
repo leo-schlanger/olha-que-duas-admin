@@ -1,7 +1,6 @@
 -- Notícias Olha que Duas, 3 dez 2026.
 -- Texto colado pelo Leo, na ordem dele. Só aspas do site («»). Sem hashtags.
--- A capa que veio em Downloads tinha o título queimado em cima da boca.
--- Capa e og: retrato da Marluce (scripts/capas/assets/marluce-revoredo.jpg), estilo Notícias.
+-- Capa: a foto capa-noticia.jpg, tratada, no estilo Notícias. Não é o retrato louro do programa.
 -- O lead fica no excerpt. Sem assinatura: o site mostra o autor do programa.
 
 INSERT INTO vinagre_posts (
@@ -18,8 +17,8 @@ VALUES (
 <p>Através de uma mensagem publicada na mesma plataforma, Revorêdo Silva questionou o rigor e a ética do canal, classificando a abordagem como «jornalismo criminoso». Na sua perspetiva, a escolha editorial privilegiou a captação de cliques em detrimento da clareza informativa, apontando ainda o que considera ser uma contradição por parte da imprensa: «Tiraram tudo e continuam a vender às custas dele?», escreveu, referindo-se ao afastamento profissional de Carlos Cruz da televisão.</p>
 <p>A crítica ao episódio recente acabou por extravasar a questão do grafismo digital, dando lugar a um desabafo sobre o impacto duradouro do processo Casa Pia na vida do apresentador e da sua família. Recorrendo à ironia para criticar a justiça e a cobertura mediática das últimas duas décadas e meia, Marluce Revorêdo Silva afirmou que, «se morrer desse direito a prisão, lá ia o homem preso outra vez, com ou sem provas».</p>
 <p>Na mesma intervenção, dirigiu-se também aos comentadores, jornalistas e figuras públicas que acompanharam o caso há 25 anos, acusando-os de terem participado na destruição da reputação e da carreira de Carlos Cruz sem que tenha havido, na sua ótica, posterior assunção de responsabilidades.</p>$mc$,
-  'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-marluce-sic-publicacao-enganosa-capa.jpg',
-  'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-marluce-sic-publicacao-enganosa-og.jpg',
+  'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-marluce-sic-publicacao-enganosa-capa-v2.jpg',
+  'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-marluce-sic-publicacao-enganosa-og-v2.jpg',
   true,
   '2026-12-03 19:50:00+00',
   (SELECT id FROM exclusive_programs WHERE slug = 'noticias-olha-que-duas'),
