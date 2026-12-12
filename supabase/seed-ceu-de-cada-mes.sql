@@ -1,6 +1,8 @@
 -- Céu de Cada Mês, com a taróloga Teresa (Exclusivo, 16/11/2026).
 -- Rubrica mensal da rádio (evento «Céu de cada mês», emissões em schedule_dates; ver
--- ceu-novembro-2026.sql) passada a texto: quatro leituras do baralho cigano.
+-- ceu-novembro-2026.sql) passada a texto: cinco leituras do baralho cigano.
+-- Dezembro (12/12/2026): transcrição Whisper revista contra o áudio (só ortografia e
+-- gralhas); capa/og do gerador (pecas/ceu-de-cada-mes-2026-12.json), sem sufixo -v2.
 -- Textos: supabase/rascunhos/ceu-de-cada-mes/textos.md (redator; corpo markdown → HTML,
 -- sem outras alterações). Abril: tirada a frase «Amanhã trazemos então as previsões para o
 -- signo de Caranguejo, Leão e Virgem.» (a 2.ª parte não existe) e o «até amanhã»
@@ -228,6 +230,49 @@ VALUES (
   'Teresa',
   'Tarot de novembro de 2026: a carta da Torre e a da Chave',
   'A taróloga Teresa lê no baralho cigano a segunda metade de novembro de 2026: a Torre, que pede para deixar cair o que já não serve, e a Chave.'
+)
+ON CONFLICT (slug) DO UPDATE SET
+  title = EXCLUDED.title,
+  excerpt = EXCLUDED.excerpt,
+  content = EXCLUDED.content,
+  cover_url = EXCLUDED.cover_url,
+  og_image_url = EXCLUDED.og_image_url,
+  is_published = EXCLUDED.is_published,
+  published_at = EXCLUDED.published_at,
+  program_id = EXCLUDED.program_id,
+  author = EXCLUDED.author,
+  seo_title = EXCLUDED.seo_title,
+  seo_description = EXCLUDED.seo_description;
+
+-- Dezembro: published_at = 1.ª emissão (seg 14/12 10:30); até lá a RLS esconde a peça (agendada).
+INSERT INTO vinagre_posts (
+  slug, title, excerpt, content, cover_url, og_image_url, is_published, published_at,
+  program_id, author, seo_title, seo_description
+)
+VALUES (
+  'ceu-de-cada-mes-2026-12',
+  'Céu de Cada Mês, Dezembro de 2026',
+  'Para o fim do mês e do ano, a Teresa tira a Cruz e o Imperador, com uma mensagem dos anjos: terminar com o que pesa e entrar em 2027 com força.',
+  $ceu202612$<p>Olá, sou a Teresa, sou taróloga e hoje trago então as energias que nos vão acompanhar neste final de mês e também neste final de ano. Recorde que são energias gerais. Caso alguém tenha interesse em energias particulares ou alguma questão específica, poderá entrar em contacto diretamente comigo através do WhatsApp ou chamada normal. O número é o 966 201 853.</p>
+<h2>A carta da Cruz</h2>
+<p>Seguimos então para as energias que nos vão acompanhar nesta reta final de 2026. Estamos a ser abrangidos pela carta da Cruz, do Imperador. A Cruz traz-nos aqui fins de alguns sofrimentos. Temos vindo a carregar pesos que nem sempre eram nossos, alguns sim também, alguns até o próprio carma que se estava a dissipar neste momento, e é um período de finalização, tal e qual como este fim de ano, fim do mês também.</p>
+<p>Aqui, juntamente com o Imperador, é isso que nos mostra: termos a coragem, termos a audácia de terminar com o que não nos faz bem, com o que nos pesa. Seja em relação a relacionamentos, seja em relação aos nossos próprios pensamentos e até às nossas próprias limitações.</p>
+<h2>A carta do Imperador</h2>
+<p>O Imperador é uma carta muito forte, que surge na abertura de caminhos, o que é bom surgir já aqui no final deste ano, porque traz-nos já aqui a perspetiva de que já estamos prontos para avançarmos com força, para alcançarmos o que tanto desejamos agora no ano de 2027.</p>
+<p>A Cruz é também um símbolo de sucessos e vitórias, de superação. Juntamente aqui com o Imperador, é bom agouro para todos. Será um ano onde vamos terminar com otimismo, com esperança. Claro que temos aqui algumas situações de carmas que cada um de nós terá que resolver, mas que é para abrir espaço também a um ano mais leve.</p>
+<h2>Uma mensagem dos anjos</h2>
+<p>Como carta complementar, temos ainda uma mensagem dos anjos, que nos saiu então: uma bênção disfarçada. Com as outras cartas em conjunto, o pensamento que temos que reter é: por vezes, aquilo que mais nos dói ou que mais nos magoa no momento poderá ser aqui uma bênção que está neste momento a ser preparada para nós, para abrir caminho a algo melhor ou para retirar o que não nos interessa.</p>
+<p>E reforço aqui que vem-me muito o sentimento de pensamentos, às vezes de crenças limitantes que nós temos connosco próprios, sem ter nada a ver com o outro. Porque nem sempre tudo o que está de mal na nossa vida, ou como corre a nossa vida, tem a ver com o outro. Muitas vezes somos nós próprios, até porque, se nós estamos a dar poder ao outro de nos limitar, cabe-nos a nós também saber quando devemos tomar a posição do Imperador: chegarmo-nos à frente, mostrarmos quem tem o poder nas decisões, quem tem o poder na nossa vida, para conseguirmos então alcançar a tal bênção que não estamos a ver neste momento.</p>
+<p>São as energias que temos aqui a reger este final de mês e final de ano. Desejo a todos umas boas festas. Que 2027 seja propício a alcançarmos grandes feitos. E voltamos então no início do próximo mês para as energias do mês de janeiro, do ano de 2027.</p>
+<p><em>A Teresa é taróloga e lê o baralho cigano no Céu de Cada Mês, às 10:30, na rádio Olha que Duas.</em></p>$ceu202612$,
+  'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-ceu-de-cada-mes-2026-12-capa.jpg',
+  'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-ceu-de-cada-mes-2026-12-og.jpg',
+  true,
+  TIMESTAMP '2026-12-14 10:30' AT TIME ZONE 'Europe/Lisbon',
+  (SELECT id FROM exclusive_programs WHERE slug = 'ceu-de-cada-mes'),
+  'Teresa',
+  'Tarot de dezembro de 2026: a carta da Cruz e a do Imperador',
+  'A taróloga Teresa lê as energias do fim de 2026: a Cruz, que fecha sofrimentos, o Imperador, que abre caminhos para 2027, e uma bênção disfarçada.'
 )
 ON CONFLICT (slug) DO UPDATE SET
   title = EXCLUDED.title,
