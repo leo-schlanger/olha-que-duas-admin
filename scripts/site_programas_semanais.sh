@@ -4,8 +4,8 @@ set -euo pipefail
 export PATH=~/.nvm/versions/node/v24.18.1/bin:$PATH
 cd "$(dirname "$0")/.."
 case "${1:?vidioteca|lendas}" in
-  vidioteca) ICON=/mnt/c/Users/leosc/Desktop/video/projetos/vidioteca/arte/icone-vidioteca-128.png; OBJ=vidioteca.png; SQL=supabase/vidioteca-olha-que-duas.sql;;
-  lendas) ICON=/mnt/c/Users/leosc/Desktop/video/projetos/lendas-portugal-2026/l6/arte/icone-lendas-128.png; OBJ=lendas-de-portugal.png; SQL=supabase/lendas-de-portugal-semanal.sql;;
+  vidioteca) ICON=/mnt/c/Users/leosc/Projetos/video/projetos/vidioteca/arte/icone-vidioteca-128.png; OBJ=vidioteca.png; SQL=supabase/vidioteca-olha-que-duas.sql;;
+  lendas) ICON=/mnt/c/Users/leosc/Projetos/video/projetos/lendas-portugal-2026/l6/arte/icone-lendas-128.png; OBJ=lendas-de-portugal.png; SQL=supabase/lendas-de-portugal-semanal.sql;;
 esac
 URL=https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/event-icons/icons/$OBJ
 want=$(sha256sum "$ICON" | cut -d' ' -f1)
