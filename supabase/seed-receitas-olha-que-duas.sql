@@ -5,7 +5,8 @@
 -- Castanhas: o reel não tem legenda com a receita; o texto vem dos cartões do vídeo, passado a
 -- frases, sem quantidades nem tempos além dos cartões.
 -- Vídeo: video_url só aceita YouTube ou MP4 (src/lib/articleVideo.ts no site); um URL do
--- Instagram ali viraria um <video> partido. O reel liga-se por link no fim do corpo.
+-- Instagram ali viraria um <video> partido. Desde 19/12 (receitas-v2.sql, pedido do Leo) o corpo
+-- já não liga ao reel: só a receita e as fotos. Os corpos aqui = os do v2.
 -- Imagens do designer no media-library: capa 3:4 do programa (programa-capa-receitas-olha-que-duas),
 -- retrato da Alexandra (o dos outros programas dela), capa/og e 3 fotos de passos por receita
 -- (exclusivo-<slug>-passo-1..3.jpg, fotogramas do reel), depois da lista com legenda.
@@ -83,8 +84,7 @@ VALUES
 <p><em>Passo 3: a pera e o chocolate numa metade de cada retângulo, com as margens livres.</em></p>
 <img src="https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-folhados-de-pera-com-chocolate-passo-3.jpg" alt="Seis folhados fechados, com as bordas marcadas a garfo, dois cortes no topo e pincelados com ovo">
 <p><em>Passos 4 e 5: as bordas pressionadas com um garfo, dois cortes no topo e ovo batido por cima, prontos para o forno.</em></p>
-<blockquote><p>Truque: mantém a massa fria até montar e evita rechear demasiado, para os folhados crescerem bem e fecharem sem fugas.</p></blockquote>
-<p>Vê a receita em vídeo no <a href="https://www.instagram.com/reel/DevfYYNM-9d/">Instagram do Olha que Duas</a>.</p>$rc$,
+<blockquote><p>Truque: mantém a massa fria até montar e evita rechear demasiado, para os folhados crescerem bem e fecharem sem fugas.</p></blockquote>$rc$,
   'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-folhados-de-pera-com-chocolate-capa.jpg',
   'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-folhados-de-pera-com-chocolate-og.jpg',
   true,
@@ -131,8 +131,7 @@ VALUES
 <img src="https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-bifanas-de-cebolada-com-mostarda-passo-3.jpg" alt="Bifanas de volta à frigideira, envolvidas na cebolada com mostarda">
 <p><em>Passo 6: as bifanas de volta à frigideira, envolvidas no molho.</em></p>
 <blockquote><p>O segredo: usa bifanas bem fininhas e evita cozinhá-las demasiado, para não ficarem secas.</p></blockquote>
-<p>Guarda esta receita para o próximo almoço!</p>
-<p>Vê a receita em vídeo no <a href="https://www.instagram.com/reel/De4zqMCur8b/">Instagram do Olha que Duas</a>.</p>$rc$,
+<p>Guarda esta receita para o próximo almoço!</p>$rc$,
   'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-bifanas-de-cebolada-com-mostarda-capa.jpg',
   'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-bifanas-de-cebolada-com-mostarda-og.jpg',
   true,
@@ -170,8 +169,7 @@ VALUES
 <img src="https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-castanhas-assadas-passo-3.jpg" alt="Castanhas acabadas de assar a ser embrulhadas num pano de cozinha">
 <p><em>Passo 4: as castanhas embrulhadas num pano assim que saem do forno.</em></p>
 <blockquote><p>O segredo é o vapor: embrulhadas no pano, o vapor ajuda a soltar a casca e a película. A facilidade varia com a castanha.</p></blockquote>
-<p>Guarda esta receita!</p>
-<p>Vê a receita em vídeo no <a href="https://www.instagram.com/reel/Dfq5RzDupD0/">Instagram do Olha que Duas</a>.</p>$rc$,
+<p>Guarda esta receita!</p>$rc$,
   'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-castanhas-assadas-capa.jpg',
   'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-castanhas-assadas-og.jpg',
   true,
@@ -216,8 +214,7 @@ VALUES
 <img src="https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-queijadas-de-leite-passo-3.jpg" alt="Queijadas de leite douradas, desenformadas a arrefecer sobre uma grelha">
 <p><em>Passo 7: desenformadas e a arrefecer sobre uma grelha.</em></p>
 <blockquote><p>O segredo: usa formas metálicas bem untadas e deixa as queijadas firmarem antes de desenformar. É normal abaterem ligeiramente ao arrefecer.</p></blockquote>
-<p>Guarda esta receita para o próximo lanche!</p>
-<p>Vê a receita em vídeo no <a href="https://www.instagram.com/reel/DgUCoAkIZjR/">Instagram do Olha que Duas</a>.</p>$rc$,
+<p>Guarda esta receita para o próximo lanche!</p>$rc$,
   'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-queijadas-de-leite-capa.jpg',
   'https://jjifjbdfpvgeseqbjpkg.supabase.co/storage/v1/object/public/media-library/exclusivo-queijadas-de-leite-og.jpg',
   true,
