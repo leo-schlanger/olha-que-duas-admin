@@ -1,12 +1,14 @@
 // Render program cover HTML files to 900x1200 JPEG.
 // Usage: [W=900 H=1200] node render.mjs <file.html[#hash]> <out.jpg> [more pairs...]
 import { createRequire } from "node:module";
+import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || resolve("/mnt/e/Projetos/olha-que-duas/node_modules/playwright-core"));
-const exe = process.env.CHROMIUM_PATH || join(homedir(), ".cache/ms-playwright/chromium-1243/chrome-linux64/chrome");
+const exe = process.env.CHROMIUM_PATH ||
+  ["chromium-1243", "chromium-1234", "chromium-1228"].map((d) => join(homedir(), ".cache/ms-playwright", d, "chrome-linux64/chrome")).find(existsSync);
 const a = process.argv.slice(2);
 const b = await chromium.launch({ executablePath: exe });
 for (let i = 0; i < a.length; i += 2) {

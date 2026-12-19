@@ -2,6 +2,9 @@
 // Colours come from each program's poster on /exclusivo.
 import "./ceu-roda.js";
 
+// One 120x120 azulejo tile (blue on cream) for the Receitas covers.
+const AZULEJO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><rect width="120" height="120" fill="#f6f1e6"/><g fill="#1f4c97"><g transform="translate(60 60)"><circle r="30" fill="none" stroke="#1f4c97" stroke-width="2.5"/><ellipse rx="9" ry="24" cy="0"/><ellipse rx="24" ry="9"/><g transform="rotate(45)"><ellipse rx="4.5" ry="19" fill="#4a78c0"/><ellipse rx="19" ry="4.5" fill="#4a78c0"/></g><circle r="8" fill="#f6f1e6"/><circle r="4.5" fill="#e0a92c"/></g><g id="q"><ellipse rx="5" ry="17"/><ellipse rx="17" ry="5"/><circle r="9" fill="none" stroke="#1f4c97" stroke-width="2"/></g><use href="#q" x="120"/><use href="#q" y="120"/><use href="#q" x="120" y="120"/><g fill="none" stroke="#1f4c97" stroke-width="2.5" stroke-linecap="round"><path d="M60 3 v8 M60 109 v8 M3 60 h8 M109 60 h8"/></g></g><rect width="120" height="120" fill="none" stroke="#cfd7e4" stroke-width="2"/></svg>`;
+
 const byline = (d, extra = "") => `
   <div class="by ${extra}">
     ${d.retrato ? `<span class="pt" style="background-image:url('${d.retrato}')"></span>` : ""}
@@ -296,5 +299,53 @@ export const programas = {
 .ceu .by b{font:500 calc(26*var(--u))/1 Cinzel;letter-spacing:.06em;color:#f3eeff}
 .ceu .by span{font:600 calc(13*var(--u))/1 Inter;letter-spacing:.26em;text-transform:uppercase;color:#b9a8ec}
 .ceu .bar{position:absolute;left:0;right:0;bottom:0;height:calc(5*var(--u));background:linear-gradient(90deg,#8a6fe0 0 24%,#e3c27e 24%)}`,
+  },
+  // Receitas Olha que Duas (Alexandra Serra): the reels' kitchen. Dark wood panel, a strip of
+  // blue-and-white azulejo (the tiles behind every dish), mustard and tomato red from the show art,
+  // Lilita One like the art's title. The program badge (from the reels) signs every cover.
+  "receitas-olha-que-duas": {
+    titulo: "Receitas Olha que Duas",
+    autor: "com Alexandra Serra",
+    kicker: "Receita",
+    retrato: "programas/receitas-selo.png",
+    classe: "rec",
+    html: (d) => `
+      <div class="ph" style="background-image:url('${d.formato === "og" && d.fotoOg ? d.fotoOg : d.foto}');background-position:${d.foco}"></div>
+      <div class="shade"></div>
+      <div class="wood"></div>
+      <div class="az"></div>
+      ${headline(d)}
+      ${
+        d.titulo
+          ? `<div class="by">${d.retrato ? `<img class="selo" src="${d.retrato}" alt="">` : ""}
+               <span class="bt"><b>${d.programa}</b><i>${d.autor}</i></span></div>`
+          : d.retrato ? `<img class="selo solo" src="${d.retrato}" alt="">` : ""
+      }`,
+    css: `
+.rec{background:#4a1c0f}
+.rec .az{position:absolute;background:#f6f1e6 url("data:image/svg+xml;utf8,${encodeURIComponent(AZULEJO)}");background-size:calc(44*var(--u)) calc(44*var(--u))}
+.rec.sem-titulo .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,14,6,.55) 0%,rgba(40,14,6,0) 30%)}
+.rec.sem-titulo .wood{display:none}
+.rec.sem-titulo .az{left:0;right:0;bottom:0;height:calc(44*var(--u));border-top:calc(5*var(--u)) solid #f2b630;box-shadow:0 calc(-2*var(--u)) calc(10*var(--u)) rgba(0,0,0,.3)}
+.rec .selo.solo{position:absolute;right:calc(34*var(--u));bottom:calc(62*var(--u));width:calc(150*var(--u));transform:rotate(-7deg);
+  filter:drop-shadow(0 calc(6*var(--u)) calc(12*var(--u)) rgba(30,10,4,.5))}
+.rec.com-titulo .ph{left:47%}
+.rec.com-titulo .wood{position:absolute;left:0;top:0;bottom:0;width:47%;
+  background:repeating-linear-gradient(178deg,rgba(255,255,255,.025) 0 calc(3*var(--u)),rgba(0,0,0,.035) calc(3*var(--u)) calc(7*var(--u))),
+  radial-gradient(130% 90% at 20% 30%,#6e2c16 0%,#561f0f 55%,#3f160a 100%)}
+.rec.com-titulo .az{top:0;bottom:0;left:47%;width:calc(44*var(--u));border-left:calc(5*var(--u)) solid #f2b630;border-right:calc(3*var(--u)) solid #c8241b;
+  box-shadow:calc(4*var(--u)) 0 calc(14*var(--u)) rgba(0,0,0,.35)}
+.rec .tx{position:absolute;left:calc(40*var(--u));top:calc(146*var(--u));width:calc(47% - 76*var(--u));max-height:calc(330*var(--u));overflow:hidden}
+.rec .k{display:inline-block;background:#c8241b;color:#fff4df;font:800 calc(15*var(--u))/1 Inter;letter-spacing:.2em;text-transform:uppercase;
+  padding:calc(8*var(--u)) calc(14*var(--u));border-radius:calc(30*var(--u))}
+.rec h1{margin-top:calc(18*var(--u));font:400 calc(60*var(--u))/1.02 Lilita;color:#fff4df;letter-spacing:.005em;text-wrap:balance;
+  text-shadow:0 calc(3*var(--u)) 0 rgba(40,12,4,.55)}
+.rec h1 em{font-style:normal;color:#f6c23a}
+.rec .tx p{margin-top:calc(16*var(--u));font:600 calc(19*var(--u))/1.35 Inter;color:#f3d9b5}
+.rec .by{position:absolute;left:calc(36*var(--u));bottom:calc(28*var(--u));display:flex;align-items:center;gap:calc(12*var(--u))}
+.rec .by .selo{width:calc(70*var(--u));filter:drop-shadow(0 calc(3*var(--u)) calc(6*var(--u)) rgba(0,0,0,.4))}
+.rec .bt{display:flex;flex-direction:column;gap:calc(5*var(--u))}
+.rec .bt b{font:400 calc(23*var(--u))/1 Lilita;color:#f6c23a;letter-spacing:.01em}
+.rec .bt i{font:500 calc(15*var(--u))/1 Inter;font-style:normal;color:#fff4df;letter-spacing:.04em}`,
   },
 };

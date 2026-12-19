@@ -16,6 +16,7 @@ node scripts/capas/programa/render.mjs scripts/capas/programa/noticias-v3a.html 
 | `vidioteca-v1.html` | **Em uso** Vidioteca Olha que Duas (20/11/2026, `media-library/programa-capa-vidioteca-olha-que-duas.jpg`): claquete `assets/programas/vidioteca-claquete*.svg` |
 | `cantinho-v1.html` | **Em uso** Cantinho da Pequenada (20/11/2026, `media-library/programa-capa-cantinho-da-pequenada.jpg`): selo `assets/programas/cantinho-selo.png` |
 | `entrevistas-v1.html` | **Em uso** Entrevistas (20/11/2026, `media-library/programa-capa-entrevistas.jpg`) |
+| `receitas-v1.html` + `receitas-og-v1.html` | Receitas Olha que Duas (19/12/2026): arte oficial inteira em cima (`assets/programas/receitas-arte.jpg`, 1080×806, nunca esticada), faixa de azulejo, «Receitas» em Lilita One sobre madeira. O og rende com `W=1200 H=630` |
 | `noticias-v1.html`, `noticias-v2.html`, `noticias-v3b.html` | Alternativas não escolhidas (primeira página de jornal, índice de redação, logo com auscultadores) |
 
 Para trocar a capa, sobe-a com um nome novo (o Storage fica em cache) e atualiza o `cover_url`; não apagues a antiga.
