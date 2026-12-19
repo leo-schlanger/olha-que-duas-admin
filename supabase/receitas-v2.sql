@@ -230,12 +230,12 @@ ON CONFLICT (slug) DO UPDATE SET
   seo_title = EXCLUDED.seo_title,
   seo_description = EXCLUDED.seo_description;
 
--- Opcional (não pedido; decisão do Leo): a descrição do programa ainda promete o vídeo no Instagram.
--- UPDATE exclusive_programs SET
---   description = $d$Receitas simples de Alexandra Serra, passo a passo: ingredientes, tempo, doses e o segredo de cada prato.$d$,
---   long_description = $d$Receitas Olha que Duas é o programa de cozinha de Alexandra Serra. Cada receita traz a lista de ingredientes, a preparação passo a passo, o tempo e as doses e, no fim, o segredo que faz a diferença.
---
--- Há doces para acompanhar o café e o lanche e pratos de sempre da cozinha portuguesa.$d$
--- WHERE slug = 'receitas-olha-que-duas';
+-- Descrição sem menção ao Instagram (Leo, 19/12/2026: só texto e fotos).
+UPDATE exclusive_programs SET
+  description = $d$Receitas simples de Alexandra Serra, passo a passo: ingredientes, tempo, doses e o segredo de cada prato.$d$,
+  long_description = $d$Receitas Olha que Duas é o programa de cozinha de Alexandra Serra. Cada receita traz a lista de ingredientes, a preparação passo a passo, o tempo e as doses e, no fim, o segredo que faz a diferença.
+
+Há doces para acompanhar o café e o lanche e pratos de sempre da cozinha portuguesa.$d$
+WHERE slug = 'receitas-olha-que-duas';
 
 COMMIT;
