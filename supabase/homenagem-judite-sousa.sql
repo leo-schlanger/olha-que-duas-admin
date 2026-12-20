@@ -3,6 +3,7 @@
 -- Morte confirmada por dois meios independentes (Observador e ECO), 17/12/2026.
 -- Cartaz do cliente (Downloads/homenagem.jpg, 1418×1600) inteiro no fim do corpo; capa 1600×1000
 -- e og 1200×630 são o mesmo cartaz em letterbox sobre a cor da borda (#111518), sem logo do gerador.
+-- Excerpt = 1.º parágrafo inteiro (o site mostra-o como lead; não repetir no corpo).
 -- Sem assinatura: o site mostra o autor do programa, «Olha que Duas».
 
 INSERT INTO vinagre_posts (
@@ -12,9 +13,8 @@ INSERT INTO vinagre_posts (
 VALUES (
   'homenagem-judite-sousa',
   $q$O jornalismo português está de luto. Partiu Judite Sousa$q$,
-  $q$É com profunda tristeza que partilhamos a notícia do falecimento de Judite Sousa, aos 66 anos. Uma das maiores referências do jornalismo em Portugal.$q$,
-  $mc$<p>É com profunda tristeza que partilhamos a notícia do falecimento de Judite Sousa, aos 66 anos. Uma das maiores referências do jornalismo em Portugal, a jornalista e escritora deixa um legado imenso e uma marca inesquecível na televisão portuguesa.</p>
-<p>Nascida em 1960, dedicou toda a sua vida profissional à informação, construindo uma carreira brilhante que incluiu cargos de direção tanto na RTP como na TVI — estação para onde se mudou em 2011 e onde se afirmou como um dos rostos mais emblemáticos do país. Ficou também para sempre ligada à história da CNN Portugal, tendo sido a responsável pela abertura oficial das emissões do canal, no dia 22 de novembro.</p>
+  $q$É com profunda tristeza que partilhamos a notícia do falecimento de Judite Sousa, aos 66 anos. Uma das maiores referências do jornalismo em Portugal, a jornalista e escritora deixa um legado imenso e uma marca inesquecível na televisão portuguesa.$q$,
+  $mc$<p>Nascida em 1960, dedicou toda a sua vida profissional à informação, construindo uma carreira brilhante que incluiu cargos de direção tanto na RTP como na TVI — estação para onde se mudou em 2011 e onde se afirmou como um dos rostos mais emblemáticos do país. Ficou também para sempre ligada à história da CNN Portugal, tendo sido a responsável pela abertura oficial das emissões do canal, no dia 22 de novembro.</p>
 <p>Pelo seu rigor, pela sua postura inconfundível e pela forma como entrou diariamente na casa de milhões de portugueses, Judite Sousa será sempre recordada como um símbolo de excelência e dedicação à profissão.</p>
 <p>No Olha que Duas, endereçamos as mais sentidas condolências à sua família, aos amigos e a todos os colegas que hoje sentem a sua partida.</p>
 <p>Até sempre, Judite. 🖤</p>
